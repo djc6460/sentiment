@@ -242,11 +242,80 @@
 .sentiment .sheet-tabs {
   flex: 0;
 }
-.sentiment .sheet-body,
-.sentiment .sheet-body .tab,
-.sentiment .sheet-body .tab .editor {
+
+/* 1. Keep the sheet window content as a bounded column */
+.sentiment .window-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: calc(100dvh - 3rem);
+  overflow: hidden; /* prevents the whole sheet from clipping header/tabs */
+}
+
+/* 2. Form fills window-content without pushing header off-screen */
+.sentiment .window-content > form.editable {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
   height: 100%;
 }
+
+/* 3. Header & tabs never shrink or get clipped */
+.sentiment .sheet-header {
+  flex: 0 0 auto;
+  min-height: 100px;
+  overflow: visible;
+}
+
+.sentiment .sheet-tabs {
+  flex: 0 0 auto;
+}
+
+/* 4. Body scrolls instead of clipping the header */
+.sentiment .sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* 5. Undo height: 100% on editors so multiple editors stack cleanly */
+.sentiment .sheet-body .tab,
+.sentiment .sheet-body .tab .editor {
+  height: auto;
+}
+
+.sentiment .sheet-body .tab.active[data-tab="description"] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sentiment .sheet-body .form-group.editor-minHeight {
+  display: block;
+  flex: 0 0 auto;
+  margin-bottom: 8px;
+}
+
+.sentiment .sheet-body .form-group.editor-minHeight .editor {
+  min-height: 100px;
+}
+
+.sentiment .sheet-body .form-group.editor-minHeight .editor.prosemirror .editor-container {
+  position: relative;
+  height: auto;
+  min-height: 120px;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+.sentiment .sheet-body .form-group.editor-minHeight .editor-content.ProseMirror {
+  position: relative;
+  height: auto;
+  min-height: 120px;
+  padding: 6px;
+}
+
 .sentiment .tox .tox-editor-container {
   background: #fff;
 }
